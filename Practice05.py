@@ -1,41 +1,103 @@
 
-class Vector2D:
+class Employee:
 
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
+    def __init__(self, employee_id, name, salary):
+        self.employee_id = employee_id
+        self.name = name
+        self.salary = salary
 
-    def __str__(self):
-        return f"({self.x}, {self.y})"
 
-    def __add__(self, other):
-        return Vector2D(
-            self.x + other.x,
-            self.y + other.y
+class Department:
+
+    def __init__(self, department_name):
+        self.department_name = department_name
+        self.employees = []
+
+    def add_employee(self, employee):
+        self.employees.append(employee)
+        print(employee.name, "added")
+
+    def remove_employee(self, employee_id):
+
+        for employee in self.employees:
+
+            if employee.employee_id == employee_id:
+                self.employees.remove(employee)
+                print("Employee removed")
+                return
+
+        print("Employee not found")
+
+    def calculate_total_salary(self):
+        return sum(
+            employee.salary for employee in self.employees
         )
 
-    def __sub__(self, other):
-        return Vector2D(
-            self.x - other.x,
-            self.y - other.y
-        )
+    def find_employee(self, employee_id):
 
-    def __mul__(self, scalar):
-        return Vector2D(
-            self.x * scalar,
-            self.y * scalar
-        )
+        for employee in self.employees:
+
+            if employee.employee_id == employee_id:
+                return employee
+
+        return None
 
 
-# Create objects
-v1 = Vector2D(2, 3)
-v2 = Vector2D(4, 5)
+class Company:
 
-# Addition
-print("Addition:", v1 + v2)
+    def __init__(self, name):
+        self.name = name
+        self.departments = []
 
-# Subtraction
-print("Subtraction:", v1 - v2)
+    def add_department(self, department):
+        self.departments.append(department)
 
-# Multiplication
-print("Multiplication:", v1 * 2)
+    def show_departments(self):
+
+        print("Company:", self.name)
+
+        for department in self.departments:
+            print(department.department_name)
+
+
+# Create employees
+e1 = Employee("E001", "Dara", 500)
+e2 = Employee("E002", "Sokha", 600)
+e3 = Employee("E003", "Visal", 700)
+
+# Create department
+department = Department("IT")
+
+# Add employees
+department.add_employee(e1)
+department.add_employee(e2)
+department.add_employee(e3)
+
+# Calculate salary
+print(
+    "Total Salary:",
+    department.calculate_total_salary()
+)
+
+# Find employee
+result = department.find_employee("E002")
+
+if result:
+    print("Found:", result.name)
+else:
+    print("Employee not found")
+
+# Create company
+company = Company("ABC Company")
+
+company.add_department(department)
+
+company.show_departments()
+
+# Remove employee
+department.remove_employee("E001")
+
+print(
+    "New Total Salary:",
+    department.calculate_total_salary()
+)

@@ -1,50 +1,85 @@
 
-class Student:
+class Patient:
 
-    def __init__(self, name, student_id, grades):
+    def __init__(self, patient_id, name):
+        self.patient_id = patient_id
         self.name = name
-        self.student_id = student_id
-        self.grades = grades
 
-    def __str__(self):
-        return (
-            f"Name: {self.name}, "
-            f"ID: {self.student_id}, "
-            f"Grades: {self.grades}"
+
+class Doctor:
+
+    def __init__(self, doctor_id, specialization):
+        self.doctor_id = doctor_id
+        self.specialization = specialization
+
+
+class Appointment:
+
+    def __init__(self, patient, doctor, date, time):
+        self.patient = patient
+        self.doctor = doctor
+        self.date = date
+        self.time = time
+
+    def display(self):
+        print("Patient:", self.patient.name)
+        print("Patient ID:", self.patient.patient_id)
+
+        print("Doctor ID:", self.doctor.doctor_id)
+        print("Specialization:", self.doctor.specialization)
+
+        print("Date:", self.date)
+        print("Time:", self.time)
+
+
+class Hospital:
+
+    def __init__(self, name):
+        self.name = name
+        self.appointments = []
+
+    def book_appointment(self, patient, doctor, date, time):
+
+        appointment = Appointment(
+            patient, doctor, date, time
         )
 
-    def __len__(self):
-        return len(self.grades)
+        self.appointments.append(appointment)
 
-    def __repr__(self):
-        return (
-            f"Student({self.name!r}, "
-            f"{self.student_id!r}, "
-            f"{self.grades!r})"
-        )
+        print("Appointment booked successfully")
 
-    def average(self):
-        if len(self.grades) == 0:
-            return 0
+    def cancel_appointment(self, appointment):
 
-        return sum(self.grades) / len(self.grades)
+        if appointment in self.appointments:
+            self.appointments.remove(appointment)
+            print("Appointment cancelled")
+
+        else:
+            print("Appointment not found")
+
+    def display_appointments(self):
+
+        print("Hospital:", self.name)
+
+        for appointment in self.appointments:
+            print("--------------------")
+            appointment.display()
 
 
-# Create object
-student = Student(
-    "Dara",
-    "S001",
-    [80, 90, 85, 95]
+# Create objects
+patient = Patient("P001", "Dara")
+
+doctor = Doctor("D001", "Cardiology")
+
+hospital = Hospital("City Hospital")
+
+# Book appointment
+hospital.book_appointment(
+    patient,
+    doctor,
+    "2026-12-20",
+    "09:00 AM"
 )
 
-# Display information
-print(student)
-
-# Number of grades
-print("Number of grades:", len(student))
-
-# Average
-print("Average:", student.average())
-
-# Object representation
-print(repr(student))
+# Display appointments
+hospital.display_appointments()

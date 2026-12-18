@@ -1,54 +1,91 @@
 
-class Animal:
+class Student:
 
-    def sound(self):
-        return "Animal sound"
-
-
-class Dog(Animal):
-
-    def sound(self):
-        return "Woof woof"
+    def __init__(self, student_id, name):
+        self.student_id = student_id
+        self.name = name
 
 
-class Cat(Animal):
+class Teacher:
 
-    def sound(self):
-        return "Meow meow"
-
-
-class Cow(Animal):
-
-    def sound(self):
-        return "Moo moo"
+    def __init__(self, teacher_id, name):
+        self.teacher_id = teacher_id
+        self.name = name
 
 
-class Duck(Animal):
+class Course:
 
-    def sound(self):
-        return "Quack quack"
+    def __init__(self, course_name, course_code):
+        self.course_name = course_name
+        self.course_code = course_code
+        self.teacher = None
+        self.students = []
+
+    def assign_teacher(self, teacher):
+        self.teacher = teacher
+
+    def enroll_student(self, student):
+        self.students.append(student)
+
+    def show_course_information(self):
+
+        print("Course:", self.course_name)
+        print("Course Code:", self.course_code)
+
+        if self.teacher:
+            print("Teacher:", self.teacher.name)
+
+        print("Students:")
+
+        for student in self.students:
+            print(student.student_id, student.name)
 
 
-class Lion(Animal):
+class University:
 
-    def sound(self):
-        return "Roar"
+    def __init__(self, name):
+        self.name = name
+        self.courses = []
+
+    def add_course(self, course):
+        self.courses.append(course)
+
+    def show_courses(self):
+        print("University:", self.name)
+
+        for course in self.courses:
+            print(course.course_name)
 
 
-# Function
-def make_sound(animal):
-    print(animal.sound())
+# Create students
+s1 = Student("S001", "Dara")
+s2 = Student("S002", "Sokha")
 
+# Create teacher
+t1 = Teacher("T001", "Visal")
 
-# Create objects
-animals = [
-    Dog(),
-    Cat(),
-    Cow(),
-    Duck(),
-    Lion()
-]
+# Create course
+course = Course(
+    "Object-Oriented Programming",
+    "OOP101"
+)
 
-# Loop
-for animal in animals:
-    make_sound(animal)
+# Assign teacher
+course.assign_teacher(t1)
+
+# Enroll students
+course.enroll_student(s1)
+course.enroll_student(s2)
+
+# Create university
+university = University("ITC")
+
+# Add course
+university.add_course(course)
+
+# Display information
+university.show_courses()
+
+print("--------------------")
+
+course.show_course_information()

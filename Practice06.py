@@ -1,68 +1,113 @@
 
-from abc import ABC, abstractmethod
+class Researcher:
 
-class MLModel(ABC):
-
-    @abstractmethod
-    def train(self, X, y):
-        pass
-
-    @abstractmethod
-    def predict(self, X):
-        pass
+    def __init__(self, name, researcher_id):
+        self.name = name
+        self.researcher_id = researcher_id
 
 
-class LinearRegression(MLModel):
+class Dataset:
 
-    def train(self, X, y):
-        print("Training Linear Regression")
-        self.trained = True
-
-    def predict(self, X):
-        return [10, 20, 30]
+    def __init__(self, name, file_path, number_of_records):
+        self.name = name
+        self.file_path = file_path
+        self.number_of_records = number_of_records
 
 
-class DecisionTree(MLModel):
+class Experiment:
 
-    def train(self, X, y):
-        print("Training Decision Tree")
-        self.trained = True
-
-    def predict(self, X):
-        return [15, 25, 35]
+    def __init__(self, experiment_name, model_name):
+        self.experiment_name = experiment_name
+        self.model_name = model_name
 
 
-class NeuralNetwork(MLModel):
+class DataScienceProject:
 
-    def train(self, X, y):
-        print("Training Neural Network")
-        self.trained = True
+    def __init__(self, project_name):
+        self.project_name = project_name
+        self.researchers = []
+        self.datasets = []
+        self.experiments = []
 
-    def predict(self, X):
-        return [12, 22, 32]
+    def add_researcher(self, researcher):
+        self.researchers.append(researcher)
+
+    def add_dataset(self, dataset):
+        self.datasets.append(dataset)
+
+    def add_experiment(self, experiment_name, model_name):
+
+        experiment = Experiment(
+            experiment_name,
+            model_name
+        )
+
+        self.experiments.append(experiment)
+
+    def show_project_summary(self):
+
+        print("Project:", self.project_name)
+
+        print("\nResearchers:")
+
+        for researcher in self.researchers:
+            print(
+                researcher.researcher_id,
+                researcher.name
+            )
+
+        print("\nDatasets:")
+
+        for dataset in self.datasets:
+            print("Name:", dataset.name)
+            print("File:", dataset.file_path)
+            print("Records:", dataset.number_of_records)
+
+        print("\nExperiments:")
+
+        for experiment in self.experiments:
+            print("Experiment:", experiment.experiment_name)
+            print("Model:", experiment.model_name)
 
 
-# Function
-def run_model(model):
-    model.train(X, y)
+# Create project
+project = DataScienceProject("Air Quality Analysis")
 
-    predictions = model.predict(X)
+# Create researchers
+r1 = Researcher("Dara", "R001")
+r2 = Researcher("Sokha", "R002")
 
-    print("Predictions:", predictions)
-    print("--------------------")
+# Create datasets
+d1 = Dataset(
+    "Air Quality Dataset",
+    "air_quality.csv",
+    1000
+)
 
+d2 = Dataset(
+    "Weather Dataset",
+    "weather.csv",
+    500
+)
 
-# Sample data
-X = [[1], [2], [3]]
-y = [10, 20, 30]
+# Add researchers
+project.add_researcher(r1)
+project.add_researcher(r2)
 
-# Create models
-models = [
-    LinearRegression(),
-    DecisionTree(),
-    NeuralNetwork()
-]
+# Add datasets
+project.add_dataset(d1)
+project.add_dataset(d2)
 
-# Run all models
-for model in models:
-    run_model(model)
+# Add experiments
+project.add_experiment(
+    "Air Quality Prediction",
+    "Linear Regression"
+)
+
+project.add_experiment(
+    "Weather Classification",
+    "Decision Tree"
+)
+
+# Display summary
+project.show_project_summary()

@@ -1,73 +1,81 @@
 
-from abc import ABC, abstractmethod
+class Product:
 
-class BankAccount(ABC):
-
-    def __init__(self, balance):
-        self.balance = balance
-
-    @abstractmethod
-    def deposit(self, amount):
-        pass
-
-    @abstractmethod
-    def withdraw(self, amount):
-        pass
-
-    def check_balance(self):
-        return self.balance
+    def __init__(self, name, price, product_id):
+        self.name = name
+        self.price = price
+        self.product_id = product_id
 
 
-class SavingAccount(BankAccount):
+class Customer:
 
-    def deposit(self, amount):
-        if amount > 0:
-            self.balance += amount
-            print("Deposit successful")
+    def __init__(self, name, email):
+        self.name = name
+        self.email = email
+
+
+class ShoppingCart:
+
+    def __init__(self):
+        self.products = []
+
+    def add_product(self, product):
+        self.products.append(product)
+        print(product.name, "added to cart")
+
+    def remove_product(self, product):
+        if product in self.products:
+            self.products.remove(product)
+            print(product.name, "removed from cart")
         else:
-            print("Invalid deposit")
+            print("Product not found")
 
-    def withdraw(self, amount):
-        if amount <= 0:
-            print("Invalid amount")
-        elif amount <= self.balance:
-            self.balance -= amount
-            print("Withdrawal successful")
-        else:
-            print("Insufficient balance")
+    def calculate_total(self):
+        return sum(product.price for product in self.products)
 
 
-class CurrentAccount(BankAccount):
+class Order:
 
-    def deposit(self, amount):
-        if amount > 0:
-            self.balance += amount
-            print("Deposit successful")
-        else:
-            print("Invalid deposit")
+    def __init__(self, customer, cart):
+        self.customer = customer
+        self.products = cart.products.copy()
+        self.total = sum(
+            product.price for product in self.products
+        )
 
-    def withdraw(self, amount):
-        if amount <= 0:
-            print("Invalid amount")
-        elif amount <= self.balance:
-            self.balance -= amount
-            print("Withdrawal successful")
-        else:
-            print("Insufficient balance")
+    def display_order(self):
+        print("Customer:", self.customer.name)
+        print("Email:", self.customer.email)
+
+        print("Order Details:")
+
+        for product in self.products:
+            print(product.name, "-", product.price)
+
+        print("Total Price:", self.total)
 
 
-# Create objects
-saving = SavingAccount(1000)
-current = CurrentAccount(2000)
+# Create products
+p1 = Product("Laptop", 800, "P001")
+p2 = Product("Mouse", 20, "P002")
+p3 = Product("Keyboard", 30, "P003")
 
-# Saving account
-saving.deposit(500)
-saving.withdraw(200)
-print("Saving Balance:", saving.check_balance())
+# Create customer
+customer = Customer("Dara", "dara@gmail.com")
 
-print("----------------")
+# Create shopping cart
+cart = ShoppingCart()
 
-# Current account
-current.deposit(1000)
-current.withdraw(500)
-print("Current Balance:", current.check_balance())
+# Add products
+cart.add_product(p1)
+cart.add_product(p2)
+cart.add_product(p3)
+
+# Calculate total
+print("Cart Total:", cart.calculate_total())
+
+# Create order
+order = Order(customer, cart)
+
+# Display order
+order.display_order()

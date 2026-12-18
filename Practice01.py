@@ -1,69 +1,88 @@
 
-from abc import ABC, abstractmethod
-import math
+class Book:
 
-class Shape(ABC):
-
-    @abstractmethod
-    def area(self):
-        pass
-
-    @abstractmethod
-    def perimeter(self):
-        pass
+    def __init__(self, title, author, isbn):
+        self.title = title
+        self.author = author
+        self.isbn = isbn
+        self.available = True
 
 
-class Circle(Shape):
+class Member:
 
-    def __init__(self, radius):
-        self.radius = radius
-
-    def area(self):
-        return 3.14159 * self.radius ** 2
-
-    def perimeter(self):
-        return 2 * 3.14159 * self.radius
+    def __init__(self, name, member_id):
+        self.name = name
+        self.member_id = member_id
+        self.borrowed_books = []
 
 
-class Rectangle(Shape):
+class Library:
 
-    def __init__(self, width, length):
-        self.width = width
-        self.length = length
+    def __init__(self):
+        self.books = []
+        self.members = []
 
-    def area(self):
-        return self.width * self.length
+    def add_book(self, book):
+        self.books.append(book)
 
-    def perimeter(self):
-        return 2 * (self.width + self.length)
+    def add_member(self, member):
+        self.members.append(member)
 
+    def borrow_book(self, member, book):
 
-class Triangle(Shape):
+        if member not in self.members:
+            print("Member not found")
 
-    def __init__(self, a, b, c):
-        self.a = a
-        self.b = b
-        self.c = c
+        elif book not in self.books:
+            print("Book not found")
 
-    def area(self):
-        s = (self.a + self.b + self.c) / 2
-        return math.sqrt(
-            s * (s-self.a) * (s-self.b) * (s-self.c)
-        )
+        elif book.available:
+            book.available = False
+            member.borrowed_books.append(book)
+            print("Book borrowed successfully")
 
-    def perimeter(self):
-        return self.a + self.b + self.c
+        else:
+            print("Book is not available")
+
+    def return_book(self, member, book):
+
+        if book in member.borrowed_books:
+            member.borrowed_books.remove(book)
+            book.available = True
+            print("Book returned successfully")
+
+        else:
+            print("This member did not borrow this book")
+
+    def display_books(self):
+        print("Available Books:")
+
+        for book in self.books:
+            if book.available:
+                print(book.title, "-", book.author)
 
 
 # Create objects
-circle = Circle(5)
-rectangle = Rectangle(4, 6)
-triangle = Triangle(3, 4, 5)
+library = Library()
 
-# Display results
-shapes = [circle, rectangle, triangle]
+b1 = Book("Python Basics", "John", "ISBN001")
+b2 = Book("OOP Programming", "David", "ISBN002")
 
-for shape in shapes:
-    print("Area:", round(shape.area(), 2))
-    print("Perimeter:", round(shape.perimeter(), 2))
-    print("----------------")
+m1 = Member("Dara", "M001")
+
+# Add books and members
+library.add_book(b1)
+library.add_book(b2)
+library.add_member(m1)
+
+# Borrow book
+library.borrow_book(m1, b1)
+
+# Display available books
+library.display_books()
+
+# Return book
+library.return_book(m1, b1)
+
+# Display again
+library.display_books()
