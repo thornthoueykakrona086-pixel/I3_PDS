@@ -1,61 +1,50 @@
 
-class MobilePhone:
-    def __init__(self, brand, model, battery):
-        self.__brand = brand
-        self.__model = model
+class Student:
 
-        if battery < 0 or battery > 100:
-            raise ValueError("Battery must be between 0 and 100")
-
-        self.__battery = battery
-
-    # Getters
-    def get_brand(self):
-        return self.__brand
-
-    def get_model(self):
-        return self.__model
-
-    def get_battery(self):
-        return self.__battery
-
-    # Charge battery
-    def charge(self, amount):
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
-
-        if self.__battery + amount > 100:
-            raise ValueError("Battery cannot exceed 100%")
-
-        self.__battery += amount
-
-    # Use battery
-    def use_battery(self, amount):
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
-
-        if amount > self.__battery:
-            raise ValueError("Not enough battery")
-
-        self.__battery -= amount
+    def __init__(self, name, student_id, grades):
+        self.name = name
+        self.student_id = student_id
+        self.grades = grades
 
     def __str__(self):
         return (
-            f"Brand : {self.__brand}\n"
-            f"Model : {self.__model}\n"
-            f"Battery : {self.__battery}%"
+            f"Name: {self.name}, "
+            f"ID: {self.student_id}, "
+            f"Grades: {self.grades}"
         )
 
+    def __len__(self):
+        return len(self.grades)
 
-phone = MobilePhone("Samsung", "Galaxy S24", 80)
+    def __repr__(self):
+        return (
+            f"Student({self.name!r}, "
+            f"{self.student_id!r}, "
+            f"{self.grades!r})"
+        )
 
-print(phone)
+    def average(self):
+        if len(self.grades) == 0:
+            return 0
 
-phone.charge(10)
+        return sum(self.grades) / len(self.grades)
 
-print("\nCharging : 10%")
-print("New Battery :", phone.get_battery(), "%")
 
-# Test battery usage
-phone.use_battery(20)
-print("After using battery:", phone.get_battery(), "%")
+# Create object
+student = Student(
+    "Dara",
+    "S001",
+    [80, 90, 85, 95]
+)
+
+# Display information
+print(student)
+
+# Number of grades
+print("Number of grades:", len(student))
+
+# Average
+print("Average:", student.average())
+
+# Object representation
+print(repr(student))

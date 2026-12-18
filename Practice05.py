@@ -1,48 +1,41 @@
 
-class Course:
-    def __init__(self, course_name, course_code):
-        self.__course_name = course_name
-        self.__course_code = course_code
-        self.__students = []
+class Vector2D:
 
-    def add_student(self, name):
-        if not name:
-            raise ValueError("Student name cannot be empty")
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
 
-        if name in self.__students:
-            print(name, "is already registered")
-        else:
-            self.__students.append(name)
+    def __str__(self):
+        return f"({self.x}, {self.y})"
 
-    def remove_student(self, name):
-        if name in self.__students:
-            self.__students.remove(name)
-        else:
-            print(name, "was not found")
+    def __add__(self, other):
+        return Vector2D(
+            self.x + other.x,
+            self.y + other.y
+        )
 
-    def display_students(self):
-        print("Course :", self.__course_name)
-        print("Course Code :", self.__course_code)
-        print("\nRegistered Students :")
+    def __sub__(self, other):
+        return Vector2D(
+            self.x - other.x,
+            self.y - other.y
+        )
 
-        for i, student in enumerate(self.__students, start=1):
-            print(f"{i}. {student}")
-
-    def student_count(self):
-        return len(self.__students)
+    def __mul__(self, scalar):
+        return Vector2D(
+            self.x * scalar,
+            self.y * scalar
+        )
 
 
-course = Course("Advanced Programming", "APDS-06")
+# Create objects
+v1 = Vector2D(2, 3)
+v2 = Vector2D(4, 5)
 
-course.add_student("Visal")
-course.add_student("Dara")
-course.add_student("Sna")
-course.add_student("Lina")
-course.add_student("Vanna")
+# Addition
+print("Addition:", v1 + v2)
 
-# Test duplicate registration
-course.add_student("Visal")
+# Subtraction
+print("Subtraction:", v1 - v2)
 
-course.display_students()
-
-print("\nTotal Students :", course.student_count())
+# Multiplication
+print("Multiplication:", v1 * 2)

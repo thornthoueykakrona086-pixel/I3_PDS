@@ -1,51 +1,69 @@
 
-class Employee:
-    def __init__(self, name, position, salary):
-        self.__name = name
-        self.__position = position
-        self.__salary = 0
-        self.set_salary(salary)
+from abc import ABC, abstractmethod
+import math
 
-    # Getters
-    def get_name(self):
-        return self.__name
+class Shape(ABC):
 
-    def get_position(self):
-        return self.__position
+    @abstractmethod
+    def area(self):
+        pass
 
-    def get_salary(self):
-        return self.__salary
+    @abstractmethod
+    def perimeter(self):
+        pass
 
-    # Setter with validation
-    def set_salary(self, salary):
-        if salary < 0:
-            raise ValueError("Salary cannot be negative")
-        self.__salary = salary
 
-    def display_info(self):
-        print("Employee Name :", self.__name)
-        print("Position :", self.__position)
-        print("Salary :", self.__salary)
+class Circle(Shape):
 
-    def __str__(self):
-        return (
-            f"Employee Name : {self.__name}\n"
-            f"Position : {self.__position}\n"
-            f"Salary : {self.__salary}"
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14159 * self.radius ** 2
+
+    def perimeter(self):
+        return 2 * 3.14159 * self.radius
+
+
+class Rectangle(Shape):
+
+    def __init__(self, width, length):
+        self.width = width
+        self.length = length
+
+    def area(self):
+        return self.width * self.length
+
+    def perimeter(self):
+        return 2 * (self.width + self.length)
+
+
+class Triangle(Shape):
+
+    def __init__(self, a, b, c):
+        self.a = a
+        self.b = b
+        self.c = c
+
+    def area(self):
+        s = (self.a + self.b + self.c) / 2
+        return math.sqrt(
+            s * (s-self.a) * (s-self.b) * (s-self.c)
         )
 
+    def perimeter(self):
+        return self.a + self.b + self.c
 
-# Create employees
-e1 = Employee("Visal", "Lecturer", 800)
-e2 = Employee("Dara", "Developer", 1000)
-e3 = Employee("Lina", "Manager", 1500)
 
-e1.display_info()
-print()
-e2.display_info()
-print()
-e3.display_info()
+# Create objects
+circle = Circle(5)
+rectangle = Rectangle(4, 6)
+triangle = Triangle(3, 4, 5)
 
-# Change salary
-e1.set_salary(900)
-print("\nNew Salary:", e1.get_salary())
+# Display results
+shapes = [circle, rectangle, triangle]
+
+for shape in shapes:
+    print("Area:", round(shape.area(), 2))
+    print("Perimeter:", round(shape.perimeter(), 2))
+    print("----------------")

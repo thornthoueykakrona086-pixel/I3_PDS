@@ -1,59 +1,73 @@
 
-class Product:
-    def __init__(self, name, price, quantity):
-        if price < 0 or quantity < 0:
-            raise ValueError("Price and quantity cannot be negative")
+from abc import ABC, abstractmethod
 
-        self.__name = name
-        self.__price = price
-        self.__quantity = quantity
+class BankAccount(ABC):
 
-    def get_name(self):
-        return self.__name
+    def __init__(self, balance):
+        self.balance = balance
 
-    def get_price(self):
-        return self.__price
+    @abstractmethod
+    def deposit(self, amount):
+        pass
 
-    def get_quantity(self):
-        return self.__quantity
+    @abstractmethod
+    def withdraw(self, amount):
+        pass
 
-    def add_stock(self, quantity):
-        if quantity <= 0:
-            raise ValueError("Quantity must be positive")
-
-        self.__quantity += quantity
-
-    def remove_stock(self, quantity):
-        if quantity <= 0:
-            raise ValueError("Quantity must be positive")
-
-        if quantity > self.__quantity:
-            raise ValueError("Not enough stock")
-
-        self.__quantity -= quantity
-
-    def total_value(self):
-        return self.__price * self.__quantity
-
-    def display_info(self):
-        print("Product :", self.__name)
-        print("Price :", self.__price)
-        print("Quantity :", self.__quantity)
-        print("Total Inventory Value :", self.total_value())
+    def check_balance(self):
+        return self.balance
 
 
-# Create products
-p1 = Product("Laptop", 800, 5)
-p2 = Product("Mouse", 20, 10)
-p3 = Product("Keyboard", 50, 8)
+class SavingAccount(BankAccount):
 
-p1.display_info()
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+            print("Deposit successful")
+        else:
+            print("Invalid deposit")
 
-# Test stock operations
-p1.add_stock(2)
-print("\nAfter adding stock:")
-p1.display_info()
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Invalid amount")
+        elif amount <= self.balance:
+            self.balance -= amount
+            print("Withdrawal successful")
+        else:
+            print("Insufficient balance")
 
-p1.remove_stock(2)
-print("\nAfter removing stock:")
-p1.display_info()
+
+class CurrentAccount(BankAccount):
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+            print("Deposit successful")
+        else:
+            print("Invalid deposit")
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Invalid amount")
+        elif amount <= self.balance:
+            self.balance -= amount
+            print("Withdrawal successful")
+        else:
+            print("Insufficient balance")
+
+
+# Create objects
+saving = SavingAccount(1000)
+current = CurrentAccount(2000)
+
+# Saving account
+saving.deposit(500)
+saving.withdraw(200)
+print("Saving Balance:", saving.check_balance())
+
+print("----------------")
+
+# Current account
+current.deposit(1000)
+current.withdraw(500)
+print("Current Balance:", current.check_balance())

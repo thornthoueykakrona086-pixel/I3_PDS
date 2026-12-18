@@ -1,64 +1,68 @@
 
-# Parent class
-class MLModel:
-    def __init__(self, model_name, learning_rate):
-        self.model_name = model_name
-        self.learning_rate = learning_rate
+from abc import ABC, abstractmethod
 
-    def train(self):
-        print("Training model...")
+class MLModel(ABC):
 
-    def predict(self, data):
-        print("Predicting:", data)
+    @abstractmethod
+    def train(self, X, y):
+        pass
+
+    @abstractmethod
+    def predict(self, X):
+        pass
 
 
-# Child class 1
 class LinearRegression(MLModel):
-    def train(self):
-        print("Training Linear Regression ...")
 
-    def predict(self, data):
-        return 125.5
+    def train(self, X, y):
+        print("Training Linear Regression")
+        self.trained = True
+
+    def predict(self, X):
+        return [10, 20, 30]
 
 
-# Child class 2
 class DecisionTree(MLModel):
-    def train(self):
-        print("Training Decision Tree ...")
 
-    def predict(self, data):
-        return "Class A"
+    def train(self, X, y):
+        print("Training Decision Tree")
+        self.trained = True
+
+    def predict(self, X):
+        return [15, 25, 35]
 
 
-# Child class 3
 class NeuralNetwork(MLModel):
-    def __init__(self, model_name, learning_rate, epochs):
-        super().__init__(model_name, learning_rate)
-        self.epochs = epochs
 
-    def train(self):
-        print("Training Neural Network ...")
+    def train(self, X, y):
+        print("Training Neural Network")
+        self.trained = True
 
-    def predict(self, data):
-        return 0.95
+    def predict(self, X):
+        return [12, 22, 32]
 
 
-# Create objects
-model1 = LinearRegression("Linear Regression", 0.01)
-model2 = DecisionTree("Decision Tree", 0.05)
-model3 = NeuralNetwork("Neural Network", 0.001, 100)
+# Function
+def run_model(model):
+    model.train(X, y)
 
-print("========== MACHINE LEARNING MODELS ==========")
+    predictions = model.predict(X)
 
-print("\nModel :", model1.model_name)
-model1.train()
-print("Prediction :", model1.predict([10, 20]))
+    print("Predictions:", predictions)
+    print("--------------------")
 
-print("\nModel :", model2.model_name)
-model2.train()
-print("Prediction :", model2.predict([10, 20]))
 
-print("\nModel :", model3.model_name)
-print("Epochs :", model3.epochs)
-model3.train()
-print("Prediction :", model3.predict([10, 20]))
+# Sample data
+X = [[1], [2], [3]]
+y = [10, 20, 30]
+
+# Create models
+models = [
+    LinearRegression(),
+    DecisionTree(),
+    NeuralNetwork()
+]
+
+# Run all models
+for model in models:
+    run_model(model)
